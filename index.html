@@ -1,10 +1,153 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Sorry Babu ❤️</title>
-</head>
-<body>
-<h1>Sorry Babu 🥺❤️</h1>
-<p>Coming Soon...</p>
-</body>
-</html>
+<!DOCTYPE html>  <html lang="en">    <head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">    
+    <title>A Little Surprise For My Bachha 💌</title>    
+    <style>    
+        :root {    
+            --primary-pink: #ffb7c5;    
+            --soft-pink: #fff0f5;    
+            --deep-pink: #ff6b8a;    
+            --glass: rgba(255, 255, 255, 0.2);    
+            --text-color: #5d4037;    
+        }  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', cursive; }    body {    
+    height: 100vh;    
+    width: 100vw;    
+    overflow: hidden;    
+    background: radial-gradient(circle at center, #fff0f5, #ffccd5);    
+    display: flex;    
+    justify-content: center;    
+    align-items: center;    
+}    
+
+.screen {    
+    position: absolute;    
+    width: 100%;    
+    height: 100%;    
+    display: none;    
+    flex-direction: column;    
+    justify-content: center;    
+    align-items: center;    
+    text-align: center;    
+    padding: 20px;    
+    opacity: 0;    
+    transition: opacity 0.8s ease;    
+}    
+
+.active { display: flex; opacity: 1; }    
+
+.glass-card {    
+    background: var(--glass);    
+    backdrop-filter: blur(15px);    
+    border: 1px solid rgba(255, 255, 255, 0.3);    
+    border-radius: 30px;    
+    padding: 40px;    
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);    
+    max-width: 90%;    
+}    
+
+h1, h2 { color: var(--text-color); margin-bottom: 20px; }    
+.btn {    
+    background: var(--deep-pink);    
+    color: white;    
+    border: none;    
+    padding: 15px 30px;    
+    border-radius: 50px;    
+    font-size: 1.2rem;    
+    cursor: pointer;    
+    transition: transform 0.3s;    
+    margin-top: 20px;    
+}    
+.btn:hover { transform: scale(1.1); }    
+
+canvas { position: absolute; top: 0; left: 0; pointer-events: none; }    
+    
+#music-btn {    
+    position: absolute; top: 20px; right: 20px; z-index: 100;    
+    background: var(--glass); border: none; border-radius: 50%;    
+    width: 50px; height: 50px; cursor: pointer;    
+}    
+
+.gift { font-size: 80px; cursor: pointer; animation: bounce 2s infinite; }    
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }    
+
+.teddy { font-size: 100px; animation: float 3s infinite; }    
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }    
+
+#letter-content { font-size: 1.1rem; line-height: 1.6; color: #4a4a4a; text-align: left; max-width: 500px; }
+
+</style>  </head>    
+<body>  <canvas id="canvas"></canvas>  
+<button id="music-btn" style="display:none;">🎵</button>  <!-- Screens -->  <div id="screen1" class="screen active">    <div class="glass-card">    
+    <h1>Someone Special Sent You A Surprise ❤️</h1>    
+    <p>Open it with a smile 😊</p>    
+    <button class="btn" onclick="nextScreen()">🎁 Open My Gift</button>    
+</div>
+
+</div>  <div id="screen2" class="screen">    
+    <div class="gift" onclick="openGift()">🎁</div>    
+</div>  <div id="screen3" class="screen">    
+    <div class="glass-card">    
+        <div class="teddy">🧸</div>    
+        <h2>Sorry Mera Bachha 🥺❤️</h2>    
+        <p>I know I hurt you...</p>    
+    </div>    
+</div>  <div id="screen4" class="screen">    
+    <div class="glass-card">    
+        <div id="letter-content"></div>    
+        <button class="btn" id="letter-btn" style="display:none;" onclick="nextScreen()">Continue ❤️</button>    
+    </div>    
+</div>  <div id="screen5" class="screen">    
+    <div class="glass-card">    
+        <h2>Will You Forgive Me... and trust me again? ❤️</h2>    
+        <p>I will try my best to become a better person every single day. ❤️</p>    
+        <button class="btn" onclick="nextScreen()">❤️ Yes My Bachha</button>    
+        <button class="btn" onclick="showHug()">🫂 Need One Hug First</button>    
+    </div>    
+</div>  <div id="final-screen" class="screen">    
+    <div class="glass-card">    
+        <div style="font-size: 80px;">❤️</div>    
+        <h1>Thank You Mera Bachha ❤️</h1>    
+        <p>Thank you mujhe ek aur chance dene ke liye.<br>Main promise krti hu ki is trust ki value hamesha smjhungi.</p>    
+        <button class="btn" onclick="finalExplosion()">❤️ I Love You ❤️</button>    
+    </div>    
+</div>  <script>    
+    let current = 1;    
+    const canvas = document.getElementById('canvas');    
+    const ctx = canvas.getContext('2d');    
+    let particles = [];    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }    
+window.onresize = resize; resize();    
+
+function nextScreen() {    
+    document.getElementById('screen' + current).classList.remove('active');    
+    current++;    
+    const next = document.getElementById('screen' + current) || document.getElementById('final-screen');    
+    next.classList.add('active');    
+    if(current === 4) startTyping();    
+}    
+
+function openGift() {    
+    triggerConfetti();    
+    setTimeout(nextScreen, 1000);    
+}    
+
+function startTyping() {    
+    const text = "Dekh sun... 🥺 Ek maine bhot gltiya kri h or mai maafi k layak bhi nhi hu. Ek mai bhot selfish hu, bhot matlabi or bhi pta nhi kya kya. Mai andhi hojati hu baat baat pr. 💔\n\nMai achhi girlfriend banne ka try krugi. ❤️ Tu mujhe abhi vishwas mt kr, pr jis din Mai ek achhi girlfriend ban gyi na us din tu mujpe trust Krna please. 🥹 Or mere sath bilkul phle jesa hojana... Tere vo phle vale pyaar k liye taras gyi hu. ❤️\n\nAb mujse y dooriyaan nhi ho rhi. I want to fix everything. 🥺 Mai sach m ek achhi girlfriend banungi, toh phir kya tu bhi mujse baat krne ka Mann hoga or phir hamm vhi phle jese hojaye? 🫂\n\nAnd sorry for everything. ❤️";    
+    const el = document.getElementById('letter-content');    
+    let i = 0;    
+    function type() {    
+        if(i < text.length) { el.innerText += text.charAt(i); i++; setTimeout(type, 50); }    
+        else { document.getElementById('letter-btn').style.display = 'block'; }    
+    }    
+    type();    
+}    
+
+function triggerConfetti() { /* Logic for particles */ }    
+function finalExplosion() { alert("I Love You Forever! ❤️"); }    
+function showHug() { alert("🫂 Sending you a big warm hug!"); }    
+
+// Placeholder music logic    
+fetch('music.mp3').then(res => { if(res.ok) document.getElementById('music-btn').style.display = 'block'; });
+
+</script>  </body>
+
+</html>    
